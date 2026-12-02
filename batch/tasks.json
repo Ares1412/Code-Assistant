@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "framework-health",
+      "enabled": false,
+      "cadence": "weekly",
+      "timezone": "Asia/Tokyo",
+      "target": ".",
+      "mode": "inspect-and-report",
+      "instructions": [
+        "读取 AGENTS.md 和 docs/MAINTENANCE.md。",
+        "在框架根目录运行 python scripts/validate_framework.py。",
+        "检查技能目录与实际技能是否一致、相关链接是否有效、共同规则是否重复或冲突。",
+        "在 batch/runs/ 新建报告，列出发现和建议，不修改被检查资料。"
+      ],
+      "allowed_writes": ["batch/runs/"],
+      "timeout_minutes": 15,
+      "max_retries": 0
+    },
+    {
+      "id": "context-review",
+      "enabled": false,
+      "cadence": "monthly",
+      "timezone": "Asia/Tokyo",
+      "target": ".",
+      "mode": "inspect-and-report",
+      "instructions": [
+        "读取 AGENTS.md、用户档案、记忆与知识索引。",
+        "按条目复审触发条件查找已失效、矛盾、重复或缺少来源的信息；仅加载相关条目。",
+        "在 batch/runs/ 新建报告，提出需确认或归档的条目，不自行更新偏好或删除历史。"
+      ],
+      "allowed_writes": ["batch/runs/"],
+      "timeout_minutes": 20,
+      "max_retries": 0
+    }
+  ]
+}
